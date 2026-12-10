@@ -32,12 +32,19 @@ def _Setup_Environment():
 	# Variables - Global
 	global Input_File
 
+	#=============
 	# Setup the environment
+	#=============
+	# Present the program header
 	print("Advent of Code 2023, Day 1 - Problem 1 (Python)")
 
 	# Check if the input file exists
 	if not Path(Input_File).exists():
 		print(f"Input file not found: {Input_File}")
+	
+	# Check if the input file is empty
+	elif Path(Input_File).stat().st_size == 0:
+		print(f"Input file is empty: {Input_File}")
 
 #=============
 # Functions - External

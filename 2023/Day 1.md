@@ -16,6 +16,7 @@ In this example, the calibration values of these four lines are 12, 38, 15, and 
 Consider your entire calibration document. What is the sum of all of the calibration values?
 
 ## Problem 1 Pseudocode
+### Analysis
 The input document has 1,000 lines.  Each line is calculated into a two-digit number having a maximum value of 99.
 Therefore, the maximum value of the sum of all two-digit numbers is 99,000.
 
@@ -23,6 +24,7 @@ The following assumptions will be made for this solution:
 - The machine running the solution has sufficient memory to store the original input line and the two-digit number derived from it.
 - Blank lines in the input document will be ignored.
 
+### Pseudocode
 BEGIN
   Input_File = Day 1.1 Input.txt
   Memory_Storage = [<Original_Line>, <Two_Digit_Number>]
@@ -31,21 +33,30 @@ BEGIN
   Open Input_File
 
   For each line in Input_File:
-    - Read the line.
-    - Store the original line in Memory_Storage with a placeholder for the two-digit number.
-    - Obtain the two-digit number from the original line.
-      - Identify the first digit in the line.
-        - Store the original line in an array
-        - Start at the left of the array and move right until a digit is found.
-        - Store the array index and the first digit in variables
-      - Identify the last digit in the line.
-        - Start at the right of the array and move left until a digit is found.
-        - Store the array index and the last digit in variables
-        - If the index of the first digit is the same as the index, duplicate the first digit and store it as the last digit.
-      - Combine the first and last digit to form a two-digit number.
-      - Return the two-digit number to the calling function.
-    - Update the two-digit number in Memory_Storage for the original line.
-    - Add the two-digit number to Sum_Storage.
+  BEGIN
+    Read the line.
+
+    Store the original line in Memory_Storage with a placeholder for the two-digit number.
+
+    Obtain the two-digit number from the original line.
+      Identify the first digit in the line.
+        Store the original line in an array
+        Start at the left of the array and move right until a digit is found.
+        Store the array index and the first digit in variables
+
+      Identify the last digit in the line.
+        Start at the right of the array and move left until a digit is found.
+        Store the array index and the last digit in variables
+        If the index of the first digit is the same as the index, duplicate the first digit and store it as the last digit.
+
+      Combine the first and last digit to form a two-digit number.
+
+      Return the two-digit number to the calling function.
+
+    Update the two-digit number in Memory_Storage for the original line.
+
+    Add the two-digit number to Sum_Storage.
+  END
 	
   Close Input_File
 

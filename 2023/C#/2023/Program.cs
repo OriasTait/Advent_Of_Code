@@ -3,6 +3,7 @@
 //=============
 using System;
 using System.IO;
+using System.Linq;
 
 //=============
 // Aliases
@@ -14,30 +15,135 @@ namespace ConsoleApp1
     internal class Program
     {
         //=============
+        // Enumerations
+        //=============
+        enum Process_State
+        {
+            Good,
+            Error
+        }
+
+        //=============
         // Fields - Private
         //=============
-        private string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test2.txt";
+        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt";
+        private Process_State Current_State = Process_State.Good;
 
         //=============
         // Methods - Private
         //=============
+#pragma warning disable CA1822 // Mark members as static
+        private void Pause()
+#pragma warning restore CA1822 // Mark members as static
+        /*
+        ===============================================================================================
+        PURPOSE:
+        Pause the program execution until the user presses a key. This method is useful for allowing
+        the user to see the program output before moving on.
+        -----------------------------------------------------------------------------------------------
+        NOTES:
+        - Any key press will resume the program execution.
+        ===============================================================================================
+        */
+        {
+            //=============
+            // Body
+            //=============
+            Con.WriteLine("Press any key to continue...");
+            Con.ReadKey();
+        } // private void Pause()
+
+        private int Process_Input_File()
+        /*
+        ===============================================================================================
+        PURPOSE:
+        This method reads an input file line by line, extracts integers from each line, processes them
+        to form two-digit numbers, and calculates the total sum of these two-digit numbers. The result
+        is then output to the console.
+        -----------------------------------------------------------------------------------------------
+        OUTPUT:
+        - The sum of all two-digit numbers extracted from the input file is printed to the console.
+        -----------------------------------------------------------------------------------------------
+        NOTES:
+        - The method handles lines with varying numbers of digits, ensuring that the final two-digit
+          number is correctly formed based on the specified rules.
+        ===============================================================================================
+        */
+        {
+            //=============
+            // Variables - Standard
+            //=============
+            int Total_Sum = 0;
+
+            //=============
+            // Body
+            //=============
+            // Read the input file line by line, then close the file.
+            string[] lines = File.ReadAllLines(Input_File);
+
+            // Iterate through each line in the input file
+            foreach (string line in lines)
+            {
+                // Check if the line is not empty
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    // Use LINQ to extract the integers from the string
+                    string Numbers_In_String = new([.. line.Where(char.IsDigit)]);
+
+                    // Get the length of the extracted numbers
+                    int Length = Numbers_In_String.Length;
+
+                    // Calculate the two-digit number based on the length of the extracted numbers
+                    switch (Length)
+                    {
+                        case 0:
+                            Numbers_In_String = "00";
+                            break;
+                        case 1:
+                            Numbers_In_String = $"{Numbers_In_String}{Numbers_In_String}";
+                            break;
+                        case 2:
+                            // Do nothing, keep the two digits as they are
+                            break;
+                        default:
+                            // Indexing starts at 0, so we take the first and last character to form a two-digit number
+                            Numbers_In_String = $"{Numbers_In_String[0]}{Numbers_In_String[Length - 1]}";
+                            break;
+                    }
+
+                    // Add the two-digit number to the total sum
+                    Total_Sum += int.Parse(Numbers_In_String);
+                }
+            } //  foreach (string line in lines)
+
+            //=============
+            // Cleanup Environment
+            //=============
+            // Output the result
+            return Total_Sum;
+        } // private int Process_Input_File()
+
         private void Setup_Environment()
         /*
         ===============================================================================================
         PURPOSE:
+        This method sets up the environment for the program execution. It checks for the existence and
+        validity of the input file, and presents the program header to the user. If the input file is
+        not found or is empty, it sets the current state to Error.
         -----------------------------------------------------------------------------------------------
         OUTPUT:
-        - Output summary 1
+        - The program header is printed to the console.
         -----------------------------------------------------------------------------------------------
         NOTES:
-        - Note 1
+        - This method checks for the existence and validity of the input file.
         ===============================================================================================
         */
         {
             //=============
             // Setup Environment
             //=============
-            Con.WriteLine("Advent of Code 2023, Day 1 - Problem 1 (C#)");
+            // Present the program header
+            Con.WriteLine("Advent of Code 2023, Day 1 - Problem 1 (C#)\n");
 
             //=============
             // Body
@@ -46,24 +152,28 @@ namespace ConsoleApp1
             if (!File.Exists(Input_File))
             {
                 Con.WriteLine($"Input file not found: {Input_File}");
+                Current_State = Process_State.Error;
             }
 
-            //=============
-            // Cleanup Environment
-            //=============
-            return;
+            // Check if the input file is empty
+            else if (new FileInfo(Input_File).Length == 0)
+            {
+                Con.WriteLine($"Input file is empty: {Input_File}");
+                Current_State = Process_State.Error;
+            }
         } // private void Setup_Environment()
 
         static void Main(/*string[] args*/)
         /*
         ===============================================================================================
         PURPOSE:
+        This is the main entry point of the program. It initializes the program, sets up the environment,
+        processes the input file if the environment is set up correctly, and finally pauses for user
+        input before exiting.
         -----------------------------------------------------------------------------------------------
         OUTPUT:
-        - Output summary 1
-        -----------------------------------------------------------------------------------------------
-        NOTES:
-        - Note 1
+        - The program outputs the sum of all two-digit numbers extracted from the input file to the
+          console.
         ===============================================================================================
         */
         {
@@ -71,6 +181,7 @@ namespace ConsoleApp1
             // Variables - Standard
             //=============
             Program My_Program = new();
+            int Results = 0;
 
             //=============
             // Setup Environment
@@ -80,12 +191,17 @@ namespace ConsoleApp1
             //=============
             // Main
             //=============
+            if (My_Program.Current_State == Process_State.Good)
+            {
+                Results = My_Program.Process_Input_File();
+            }
 
             //=============
             // Cleanup Environment
             //=============
-
-            Con.ReadLine();
+            // Return the Results to the user
+            Con.WriteLine($"The final result is: {Results}\n");
+            My_Program.Pause();
         } // static void Main(string[] args)
     } // internal class Program
 } // namespace ConsoleApp1
