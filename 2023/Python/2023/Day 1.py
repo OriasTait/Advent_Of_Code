@@ -7,20 +7,89 @@
 # - Imports are expected to be loaded at the beginning of the file and remain in memory for the
 #   duration of the program.
 #=============
+from enum import Enum
+import glob
 from pathlib import Path
+from xml.dom.minidom import CharacterData
 
 #=============
 # Enumerations
 #=============
+class Process_State(Enum):
+	'''
+	Enumeration for process status
+
+	Attributes:
+	  GOOD:  Indicates that the process is good
+	  ERROR: Indicates that there is an error in the process
+	'''
+	GOOD = 0
+	ERROR = 1
 
 #=============
 # Variables - Global
 #=============
-Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test2.txt"
+Current_State = Process_State.GOOD
+#Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt" # 142
+Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input.txt" # 55123
+Process_Error_Message = ""
+Results = 0
 
 #=============
 # Functions - Internal
 #=============
+def _Process_Input_File():
+	'''
+	Process the input file and return the results
+
+	Notes:
+	  - The underscore at the beginning of the function name indicates that this function is intended
+		for internal use only and should not be called directly from outside the module.
+	'''
+	# Variables - Global
+	global Input_File
+	global Current_State
+	global Process_Error_Message
+
+	# Variables - Local
+	Numbers_In_String = ""
+	Total_Sum = 0
+
+	#=============
+	# Body
+	#=============
+	# Open the input file, Read line by line, then close the file.
+	with open(Input_File, "r") as file:
+		lines = file.read().splitlines()
+
+	# For each line in memory, print the line to the console
+	for line in lines:
+		# Check if the line is not empty
+		if line.strip():
+			# Obtain the numbers from the string
+			Numbers_In_String = ''.join(Character for Character in line if Character.isdecimal())
+
+			# Calculate the two-digit number based on the length of the extracted numbers
+			# If the length is 0, set it to "00"
+			if len(Numbers_In_String) == 0:
+				Numbers_In_String = "00"
+
+			# If the length is 1, duplicate the digit to form a two-digit number
+			elif len(Numbers_In_String) == 1:
+				Numbers_In_String *= 2
+
+			# If the length is greater than 2, take the first and last digit to form a two-digit number
+			else:
+				Numbers_In_String = Numbers_In_String[0] + Numbers_In_String[-1]
+
+			# Add the two-digit number to the total sum
+			Total_Sum += int(Numbers_In_String)
+
+	#=============
+	# Cleanup Environment
+	#=============
+	return Total_Sum
+
 def _Setup_Environment():
 	'''
 	Setup the environment for the solution
@@ -31,20 +100,27 @@ def _Setup_Environment():
 	'''
 	# Variables - Global
 	global Input_File
+	global Current_State
+	global Process_Error_Message
 
 	#=============
-	# Setup the environment
+	# Setup Environment
 	#=============
 	# Present the program header
-	print("Advent of Code 2023, Day 1 - Problem 1 (Python)")
+	print("Advent of Code 2023, Day 1 - Problem 1 (Python)\n")
 
+	#=============
+	# Body
+	#=============
 	# Check if the input file exists
 	if not Path(Input_File).exists():
-		print(f"Input file not found: {Input_File}")
+		Process_Error_Message = f"Input file not found: {Input_File}"
+		Current_State = Process_State.ERROR
 	
 	# Check if the input file is empty
 	elif Path(Input_File).stat().st_size == 0:
-		print(f"Input file is empty: {Input_File}")
+		Process_Error_Message = f"Input file is empty: {Input_File}"
+		Current_State = Process_State.ERROR
 
 #=============
 # Functions - External
@@ -64,3 +140,15 @@ if __name__ == "__main__":
 	# Setup the environment for the solution
 	_Setup_Environment()
 
+	# Process the input file
+	if Current_State == Process_State.GOOD:
+		# Call the function to process the input file
+		Results = _Process_Input_File()
+
+	# Cleanup the environment for the solution
+	if Current_State == Process_State.GOOD:
+		# Call the function to cleanup the environment
+		print(f"The final result is: {Results}\n")
+	else:
+		# Call the function to cleanup the environment
+		print(f"Error: {Process_Error_Message}\n")

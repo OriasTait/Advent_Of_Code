@@ -1,4 +1,6 @@
 # Day 1 Problem 1: Sum of Two Numbers
+Day 1 of the 2023 Advent of Code challenge: [Advent Of Code 2023](https://adventofcode.com/2023)
+
 ## Problem Description
 The newly-improved calibration document consists of lines of text; each line originally contained a specific calibration value that
 the Elves now need to recover. On each line, the calibration value can be found by combining the first digit and the last digit (in
@@ -24,15 +26,14 @@ The following assumptions will be made for this solution:
 - The machine running the solution has sufficient memory to store the original input line and the two-digit number derived from it.
 - Blank lines in the input document will be ignored.
 
-### Pseudocode
+### Outline/Pseudocode
 BEGIN
   Input_File = Day 1.1 Input.txt
   Memory_Storage = [<Original_Line>, <Two_Digit_Number>]
   Sum_Storage = 0
 
-  Open Input_File
+  Open, read the file into memory, close the file
 
-  For each line in Input_File:
   BEGIN
     Read the line.
 

@@ -26,8 +26,10 @@ namespace ConsoleApp1
         //=============
         // Fields - Private
         //=============
-        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt";
+        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt";  // 142
+        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input.txt"; // 55123
         private Process_State Current_State = Process_State.Good;
+        private string Process_Error_Message = string.Empty;
 
         //=============
         // Methods - Private
@@ -78,7 +80,7 @@ namespace ConsoleApp1
             //=============
             // Body
             //=============
-            // Read the input file line by line, then close the file.
+            // Open the input file, Read line by line, then close the file.
             string[] lines = File.ReadAllLines(Input_File);
 
             // Iterate through each line in the input file
@@ -151,14 +153,14 @@ namespace ConsoleApp1
             // Check if the input file exists
             if (!File.Exists(Input_File))
             {
-                Con.WriteLine($"Input file not found: {Input_File}");
+                Process_Error_Message = $"Input file not found: {Input_File}";
                 Current_State = Process_State.Error;
             }
 
             // Check if the input file is empty
             else if (new FileInfo(Input_File).Length == 0)
             {
-                Con.WriteLine($"Input file is empty: {Input_File}");
+                Process_Error_Message = $"Input file is empty: {Input_File}";
                 Current_State = Process_State.Error;
             }
         } // private void Setup_Environment()
@@ -200,7 +202,14 @@ namespace ConsoleApp1
             // Cleanup Environment
             //=============
             // Return the Results to the user
-            Con.WriteLine($"The final result is: {Results}\n");
+            if (My_Program.Current_State == Process_State.Error)
+            {
+                Con.WriteLine($"Error: {My_Program.Process_Error_Message}\n");
+            }
+            else
+            {
+                Con.WriteLine($"The final result is: {Results}\n");
+            }
             My_Program.Pause();
         } // static void Main(string[] args)
     } // internal class Program
