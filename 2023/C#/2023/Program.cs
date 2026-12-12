@@ -13,12 +13,12 @@ using Con = System.Console;
 
 namespace ConsoleApp1
 {
-    internal class Program
+    public class Day_1
     {
         //=============
         // Enumerations
         //=============
-        enum Process_State
+        public enum Process_State
         {
             Good,
             Error
@@ -27,14 +27,14 @@ namespace ConsoleApp1
         //=============
         // Fields - Private
         //=============
-        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt";  // 142
-        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt";  // 281
-        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1 Input.txt"; // 55123/55260
-        private Process_State Current_State = Process_State.Good;
-        private string Process_Error_Message = string.Empty;
+        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Data Files\Day 1.1 Input Test.txt";  // 142
+        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Data Files\Day 1.2 Input Test.txt";  // 281
+        public readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Data Files\Day 1 Input.txt"; // 55123/55260
+        public Process_State Current_State = Process_State.Good;
+        public string Process_Error_Message = string.Empty;
 
         // Dictionary of number words to their corresponding digits
-        private static readonly (string Word, char Digit)[] Number_Words =
+        public static readonly (string Word, char Digit)[] Number_Words =
             [("zero", '0'), ("one", '1'), ("two", '2'), ("three", '3'), ("four", '4'),
              ("five", '5'), ("six", '6'), ("seven", '7'), ("eight", '8'), ("nine", '9')];
 
@@ -42,7 +42,7 @@ namespace ConsoleApp1
         // Methods - Private
         //=============
 #pragma warning disable CA1822 // Mark members as static
-        private void Pause()
+        public void Pause()
 #pragma warning restore CA1822 // Mark members as static
         /*
         ===============================================================================================
@@ -60,9 +60,9 @@ namespace ConsoleApp1
             //=============
             Con.WriteLine("Press any key to continue...");
             Con.ReadLine();
-        } // private void Pause()
+        } // public void Pause()
 
-        private int Process_Input_File()
+        public int Process_Input_File()
         /*
         ===============================================================================================
         PURPOSE:
@@ -127,8 +127,6 @@ namespace ConsoleApp1
                             break;
                     }
 
-                    Con.WriteLine($"Line: {line} => \tConverted Line: {converted_line} => \tNumbers In String: {Numbers_In_String}"); // Debugging output
-
                     // Add the two-digit number to the total sum
                     Total_Sum += int.Parse(Numbers_In_String);
                 }
@@ -191,7 +189,7 @@ namespace ConsoleApp1
             return Results.ToString();
         } // private static string Replace_Number_Words(string input)
 
-        private void Setup_Environment()
+        public void Setup_Environment()
         /*
         ===============================================================================================
         PURPOSE:
@@ -229,8 +227,12 @@ namespace ConsoleApp1
                 Process_Error_Message = $"Input file is empty: {Input_File}";
                 Current_State = Process_State.Error;
             }
-        } // private void Setup_Environment()
+        } // public void Setup_Environment()
 
+    } // public class Day_1
+
+    public class Program
+    {
         static void Main(/*string[] args*/)
         /*
         ===============================================================================================
@@ -248,7 +250,7 @@ namespace ConsoleApp1
             //=============
             // Variables - Standard
             //=============
-            Program My_Program = new();
+            Day_1 My_Program = new();
             int Results = 0;
 
             //=============
@@ -259,7 +261,7 @@ namespace ConsoleApp1
             //=============
             // Main
             //=============
-            if (My_Program.Current_State == Process_State.Good)
+            if (My_Program.Current_State == Day_1.Process_State.Good)
             {
                 Results = My_Program.Process_Input_File();
             }
@@ -268,7 +270,7 @@ namespace ConsoleApp1
             // Cleanup Environment
             //=============
             // Return the Results to the user
-            if (My_Program.Current_State == Process_State.Error)
+            if (My_Program.Current_State == Day_1.Process_State.Error)
             {
                 Con.WriteLine($"Error: {My_Program.Process_Error_Message}\n");
             }

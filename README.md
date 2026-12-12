@@ -16,9 +16,13 @@ The repository is organized as follows:
 ```
 Advent_Of_Code/
 ├── Year of Challenge/
+│   └── Data Files/
+│       ├── File 1
+│       ├── File 2
+│       └── ...
 │   └── Language 1 used/
 │       ├── Day 1 of Challenge file
-│       └── Day 2 of Challenge file
+│       ├── Day 2 of Challenge file
 │       └── ...
 │   └── Language 2 used/
 │       ├── Day 1 of Challenge file

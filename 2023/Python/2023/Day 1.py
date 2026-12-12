@@ -47,9 +47,13 @@ Number_Words = {
 # Variables - Global
 #=============
 Current_State = Process_State.GOOD
-#Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt" # 142
-#Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt" # 281
-Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1 Input.txt" # 55123/55260
+
+#Input_File_Name = r"Day 1.1 Input Test.txt" # 142
+#Input_File_Name = r"Day 1.2 Input Test.txt" # 281
+Input_File_Name = r"Day 1 Input.txt" # 55123/55260
+
+# Define the location of the input file using a relative path based on the source code file location.
+# Input_File = Path("..", "..", "Data Files", "Day 1 Input.txt").resolve()
 
 # Create a regular expression from the dictionary keys
 # Reference: https://www.w3schools.com/python/python_regex.asp
@@ -159,6 +163,7 @@ def _Setup_Environment():
 	'''
 	# Variables - Global
 	global Input_File
+	global Input_File_Name
 	global Current_State
 	global Process_Error_Message
 
@@ -167,6 +172,12 @@ def _Setup_Environment():
 	#=============
 	# Present the program header
 	print("Advent of Code 2023, Day 1 - Problem 1 (Python)\n")
+
+	# Define the location of the input file using a relative path based on the source code file location.
+	Source_Directory = Path(__file__).resolve().parent.parent  # Where the source code file is located
+	Year_Directory = Source_Directory.parent  # Where the year directory is located
+	Data_Directory = Year_Directory / "Data Files"  # Where the data files are located
+	Input_File = Data_Directory / Input_File_Name  # Where the input file is located
 
 	#=============
 	# Body
@@ -191,7 +202,6 @@ def _Setup_Environment():
 # - Visual Studio Automatically provides the Pause command at the end of the program, so it is not necessary to include it in the code.
 
 if __name__ == "__main__":
-
 	# Setup the environment for the solution
 	_Setup_Environment()
 

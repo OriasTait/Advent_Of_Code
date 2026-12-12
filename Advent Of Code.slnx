@@ -1,14 +1,15 @@
 <Solution>
-  <Folder Name="/2023/">
-    <File Path="2023/Day 1 Input.txt" />
-    <File Path="2023/Day 1.1 Input Test.txt" />
-    <File Path="2023/Day 1.md" />
-  </Folder>
+  <Folder Name="/2023/" />
   <Folder Name="/2023/C#/">
     <Project Path="2023/C#/2023/2023.csproj" Id="9e91d693-1b73-444e-806d-7f2fd4ee2751" />
   </Folder>
+  <Folder Name="/2023/Data Files/">
+    <File Path="2023/Data Files/Day 1 Input.txt" />
+    <File Path="2023/Data Files/Day 1.1 Input Test.txt" />
+    <File Path="2023/Data Files/Day 1.2 Input Test.txt" />
+    <File Path="2023/Data Files/Day 1.md" />
+  </Folder>
   <Folder Name="/2023/Python/">
-    <File Path="2023/Day 1.2 Input Test.txt" />
     <Project Path="2023/Python/2023/2023.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="e484da3b-d592-4050-b310-0a7cd7cc9f56">
       <Build Project="false" />
     </Project>
