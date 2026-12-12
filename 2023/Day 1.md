@@ -1,5 +1,5 @@
 # Day 1 Problem 1: Sum of Two Numbers
-Day 1 of the 2023 Advent of Code challenge: [Advent Of Code 2023](https://adventofcode.com/2023)
+Day 1 Problem 1 of the 2023 Advent of Code challenge: [Advent Of Code 2023](https://adventofcode.com/2023)
 
 ## Problem Description
 The newly-improved calibration document consists of lines of text; each line originally contained a specific calibration value that
@@ -32,34 +32,63 @@ BEGIN
   Memory_Storage = [<Original_Line>, <Two_Digit_Number>]
   Sum_Storage = 0
 
-  Open, read the file into memory, close the file
+  Setup the Environment
+  - Validate the file exists
+  - Validate the file has data
 
-  BEGIN
-    Read the line.
+  Process Input File
+  - Open, read the file into memory, close the file
 
-    Store the original line in Memory_Storage with a placeholder for the two-digit number.
+  - For each line in memory, do the following:
+    - Check if the line is not empty
+    - Extract the integers from the string
+    - Obtain the length of the extracted numbers
+    - Calculate the two-digit number based on the length of the extracted numbers
+      - If Length = 0, then the two-digit number is 00
+      - If Length = 1, then the two-digit number is the single digit repeated twice
+      - If Length = 2, then the two-digit number is the first digit followed by the second digit
+      - If Length > 2, then the two-digit number is the first digit followed by the last digit
+    - Add the two-digit number to the total sum
+  
+  - Return the sum of the identified two-digit numbers
 
-    Obtain the two-digit number from the original line.
-      Identify the first digit in the line.
-        Store the original line in an array
-        Start at the left of the array and move right until a digit is found.
-        Store the array index and the first digit in variables
+# Day 1 Problem 2: Digits as words
+Day 1 Problem 2 of the 2023 Advent of Code challenge: [Advent Of Code 2023](https://adventofcode.com/2023)
 
-      Identify the last digit in the line.
-        Start at the right of the array and move left until a digit is found.
-        Store the array index and the last digit in variables
-        If the index of the first digit is the same as the index, duplicate the first digit and store it as the last digit.
+## Problem Description
+Your calculation isn't quite right. It looks like some of the digits are actually spelled out with letters: one, two, three, four,
+five, six, seven, eight, and nine also count as valid "digits".
 
-      Combine the first and last digit to form a two-digit number.
+Equipped with this new information, you now need to find the real first and last digit on each line. For example:
 
-      Return the two-digit number to the calling function.
+two1nine
+eightwothree
+abcone2threexyz
+xtwone3four
+4nineeightseven2
+zoneight234
+7pqrstsixteen
 
-    Update the two-digit number in Memory_Storage for the original line.
+In this example, the calibration values are 29, 83, 13, 24, 42, 14, and 76. Adding these together produces 281.
 
-    Add the two-digit number to Sum_Storage.
-  END
-	
-  Close Input_File
+What is the sum of all of the calibration values?
 
-  Return the value of Sum_Storage
-END
+### Analysis
+This uses the same source file as the first problem.
+
+### Outline/Pseudocode
+- Create a dictionary of spelled-out digits and their corresponding integer values
+
+Update the processing of the input file to include the following:
+- For each line in memory, do the following:
+  - Check if the line is not empty
+  - Extract the integers and spelled-out digits from the string  <= Modification from Problem 1
+    - Update the current line to replace the spelled-out digits with their corresponding integer values
+    - Extract the integers from the string
+  - Obtain the length of the extracted numbers
+  - Calculate the two-digit number based on the length of the extracted numbers
+    - If Length = 0, then the two-digit number is 00
+    - If Length = 1, then the two-digit number is the single digit repeated twice
+    - If Length = 2, then the two-digit number is the first digit followed by the second digit
+    - If Length > 2, then the two-digit number is the first digit followed by the last digit
+  - Add the two-digit number to the total sum

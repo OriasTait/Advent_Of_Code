@@ -4,6 +4,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Text;
+
 
 //=============
 // Aliases
@@ -27,9 +29,15 @@ namespace ConsoleApp1
         // Fields - Private
         //=============
         //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt";  // 142
-        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input.txt"; // 55123
+        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt";  // 281
+        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input.txt"; // 55123
         private Process_State Current_State = Process_State.Good;
         private string Process_Error_Message = string.Empty;
+
+        // Dictionary of number words to their corresponding digits
+        private static readonly (string Word, char Digit)[] NumberWords =
+            [("zero", '0'), ("one", '1'), ("two", '2'), ("three", '3'), ("four", '4'),
+             ("five", '5'), ("six", '6'), ("seven", '7'), ("eight", '8'), ("nine", '9')];
 
         //=============
         // Methods - Private
@@ -89,8 +97,11 @@ namespace ConsoleApp1
                 // Check if the line is not empty
                 if (!string.IsNullOrWhiteSpace(line))
                 {
+                    // Update the line to replace the spelling of numbers with their corresponding digits
+                    string converted_line = Replace_Number_Words(line);
+
                     // Use LINQ to extract the integers from the string
-                    string Numbers_In_String = new([.. line.Where(char.IsDigit)]);
+                    string Numbers_In_String = new([.. converted_line.Where(char.IsDigit)]);
 
                     // Get the length of the extracted numbers
                     int Length = Numbers_In_String.Length;
@@ -124,6 +135,66 @@ namespace ConsoleApp1
             // Output the result
             return Total_Sum;
         } // private int Process_Input_File()
+
+        private static string Replace_Number_Words(string input)
+        /*
+        ===============================================================================================
+        PURPOSE:
+        Replace number words in the input string with their corresponding digits. This method is useful
+        for converting textual representations of numbers into numeric form.
+        -----------------------------------------------------------------------------------------------
+        PARAMETERS:
+        - input: The input string containing number words to be replaced with digits.
+        -----------------------------------------------------------------------------------------------
+        OUTPUT:
+        - A string with number words replaced by their corresponding digits.
+        -----------------------------------------------------------------------------------------------
+        NOTES:
+        - The method processes the input string in order, ensuring that longer words are matched before
+          shorter ones to avoid partial replacements.
+        ===============================================================================================
+        */
+        {
+            //=============
+            // Variables - Standard
+            //=============
+            var Results = new StringBuilder();
+
+            //=============
+            // Body
+            //=============
+            for (int i = 0; i < input.Length;)
+            {
+                // Start with the assumption that no match has been found
+                bool matched = false;
+
+                // Check each number word at the current index in the input string
+                foreach (var (word, digit) in NumberWords)
+                {
+                    // Check if the word can fit in the remaining part of the input string
+                    if (i + word.Length <= input.Length &&
+                        input.AsSpan(i, word.Length).Equals(word, StringComparison.Ordinal))
+                    {
+                        Results.Append(digit);
+                        i += word.Length;   // increment the index by the length of the matched word
+                        matched = true;
+                        break;
+                    }
+                }
+
+                // If no match was found, append the current character and move to the next one
+                if (!matched)
+                {
+                    Results.Append(input[i]);
+                    i++;
+                }
+            }
+
+            //=============
+            // Cleanup Environment
+            //=============
+            return Results.ToString();
+        } // private static string Replace_Number_Words(string input)
 
         private void Setup_Environment()
         /*

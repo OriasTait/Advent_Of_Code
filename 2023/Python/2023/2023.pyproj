@@ -21,7 +21,6 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Day 1 - Backkup.py" />
     <Compile Include="Day 1.py" />
     <Compile Include="_2023.py" />
   </ItemGroup>
