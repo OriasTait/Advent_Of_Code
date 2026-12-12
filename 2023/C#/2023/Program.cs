@@ -27,9 +27,10 @@ namespace ConsoleApp1
         //=============
         // Fields - Private
         //=============
-        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Data Files\Day 1.1 Input Test.txt";  // 142
-        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Data Files\Day 1.2 Input Test.txt";  // 281
-        public readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Data Files\Day 1 Input.txt"; // 55123/55260
+        //private readonly string File_Name = @"Day 1.1 Input Test.txt";  // 142
+        //private readonly string File_Name = @"Day 1.2 Input Test.txt";  // 281
+        public readonly string File_Name = @"Day 1 Input.txt"; // 55123/55260
+        public string Input_File = string.Empty; // 55123/55260
         public Process_State Current_State = Process_State.Good;
         public string Process_Error_Message = string.Empty;
 
@@ -214,6 +215,20 @@ namespace ConsoleApp1
             //=============
             // Body
             //=============
+            // Define the location of the input file using a relative path based on the source code file location.
+            DirectoryInfo? directory = new(AppContext.BaseDirectory);
+
+            for (int i = 0; i < 5 && directory is not null; i++)
+                directory = directory.Parent;
+
+            if (directory is null)
+                throw new DirectoryNotFoundException("Could not locate the data directory.");
+
+            Input_File = Path.Combine(
+                directory.FullName,
+                "Data Files",
+                File_Name);
+
             // Check if the input file exists
             if (!File.Exists(Input_File))
             {
