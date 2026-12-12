@@ -49,7 +49,7 @@ Number_Words = {
 Current_State = Process_State.GOOD
 #Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt" # 142
 #Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt" # 281
-Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1 Input.txt" # 55123/55255
+Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1 Input.txt" # 55123/55260
 
 # Create a regular expression from the dictionary keys
 # Reference: https://www.w3schools.com/python/python_regex.asp
@@ -61,9 +61,12 @@ Results = 0
 #=============
 # Functions - Internal
 #=============
-def _Process_Input_File():
+def _Process_Input_File() -> int:
 	'''
 	Process the input file and return the results
+
+	Returns:
+	  int: The total sum of the two-digit numbers extracted from the input file
 
 	Notes:
 	  - The underscore at the beginning of the function name indicates that this function is intended
@@ -114,6 +117,38 @@ def _Process_Input_File():
 	#=============
 	return Total_Sum
 
+def _Replace_Number_Words(Input_String: str) -> str:
+	'''
+	Extract digits from the input string, converting number words to digits while supporting
+	overlapping words (for example: "twone" => "21").
+
+	Parameters:
+	  Input_String (str): The input string to process
+
+	Returns:
+	  str: The processed string with number words replaced by digits
+
+	Notes:
+	  - The underscore at the beginning of the function name indicates that this function is intended
+	    for internal use only and should not be called directly from outside the module.
+	'''
+	# Variables - Local
+	Results = []
+
+	# Parse the input string character by character
+	for Index in range(len(Input_String)):
+		if Input_String[Index].isdigit():
+			Results.append(Input_String[Index])
+			continue
+		
+		# Check for number words in the input string
+		for Word, Digit in Number_Words.items():
+			if Input_String.startswith(Word, Index):
+				Results.append(Digit)
+				break
+
+	return ''.join(Results)
+
 def _Setup_Environment():
 	'''
 	Setup the environment for the solution
@@ -145,29 +180,6 @@ def _Setup_Environment():
 	elif Path(Input_File).stat().st_size == 0:
 		Process_Error_Message = f"Input file is empty: {Input_File}"
 		Current_State = Process_State.ERROR
-
-def _Replace_Number_Words(Input_String):
-	'''
-	Replace the spelling of numbers with their corresponding digits in the input string
-
-	Parameters:
-	  Input_String (str): The input string to process
-
-	Returns:
-	  str: The processed string with number words replaced by digits
-
-	Notes:
-	  - The underscore at the beginning of the function name indicates that this function is intended
-	    for internal use only and should not be called directly from outside the module.
-	'''
-
-	# Number_Words_Pattern.sub() searches for matches and replaces them
-	# match.group() returns the actual word that was matched
-	# The lambda function looks up the corresponding digit in your dictionary.
-	return Number_Words_Pattern.sub(
-        lambda match: Number_Words[match.group()],
-        Input_String
-    )
 
 #=============
 # Body
