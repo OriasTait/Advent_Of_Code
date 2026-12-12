@@ -74,21 +74,14 @@ In this example, the calibration values are 29, 83, 13, 24, 42, 14, and 76. Addi
 What is the sum of all of the calibration values?
 
 ### Analysis
-This uses the same source file as the first problem.
+This problem extends the solution developed in Problem 1. The input file and original calibration calculation remain
+unchanged. The definition of a valid digit is expanded to include spelled-out numbers from one through nine.
 
-### Outline/Pseudocode
+Identified issues:
+- 2 spelled out words (e.g., "one" and "two") can share the same letter, for example: twone.  Both "one" and "two"
+  are valid digits in this example.  Therefore, the solution must be able to identify all valid digits in a line.`
+
+### Outline/Pseudocode modifications
 - Create a dictionary of spelled-out digits and their corresponding integer values
-
-Update the processing of the input file to include the following:
-- For each line in memory, do the following:
-  - Check if the line is not empty
-  - Extract the integers and spelled-out digits from the string  <= Modification from Problem 1
-    - Update the current line to replace the spelled-out digits with their corresponding integer values
-    - Extract the integers from the string
-  - Obtain the length of the extracted numbers
-  - Calculate the two-digit number based on the length of the extracted numbers
-    - If Length = 0, then the two-digit number is 00
-    - If Length = 1, then the two-digit number is the single digit repeated twice
-    - If Length = 2, then the two-digit number is the first digit followed by the second digit
-    - If Length > 2, then the two-digit number is the first digit followed by the last digit
-  - Add the two-digit number to the total sum
+- Update the existing digit-extraction process to recognize both numeric digits and spelled-out digits.
+  - Introduce a new method, Replace_Number_Words, to convert spelled-out digits to their corresponding integer values.

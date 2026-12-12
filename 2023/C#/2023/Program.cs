@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-
 //=============
 // Aliases
 //=============
@@ -29,13 +28,13 @@ namespace ConsoleApp1
         // Fields - Private
         //=============
         //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt";  // 142
-        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt";  // 281
-        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input.txt"; // 55123
+        //private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt";  // 281
+        private readonly string Input_File = @"C:\Code\Training\Advent_Of_Code\2023\Day 1 Input.txt"; // 55123/55260
         private Process_State Current_State = Process_State.Good;
         private string Process_Error_Message = string.Empty;
 
         // Dictionary of number words to their corresponding digits
-        private static readonly (string Word, char Digit)[] NumberWords =
+        private static readonly (string Word, char Digit)[] Number_Words =
             [("zero", '0'), ("one", '1'), ("two", '2'), ("three", '3'), ("four", '4'),
              ("five", '5'), ("six", '6'), ("seven", '7'), ("eight", '8'), ("nine", '9')];
 
@@ -60,7 +59,7 @@ namespace ConsoleApp1
             // Body
             //=============
             Con.WriteLine("Press any key to continue...");
-            Con.ReadKey();
+            Con.ReadLine();
         } // private void Pause()
 
         private int Process_Input_File()
@@ -101,7 +100,11 @@ namespace ConsoleApp1
                     string converted_line = Replace_Number_Words(line);
 
                     // Use LINQ to extract the integers from the string
-                    string Numbers_In_String = new([.. converted_line.Where(char.IsDigit)]);
+#pragma warning disable IDE0090 // Use 'new(...)'
+#pragma warning disable IDE0305 // Simplify collection initialization
+                    string Numbers_In_String = new string(converted_line.Where(char.IsDigit).ToArray());
+#pragma warning restore IDE0305 // Simplify collection initialization
+#pragma warning restore IDE0090 // Use 'new(...)'
 
                     // Get the length of the extracted numbers
                     int Length = Numbers_In_String.Length;
@@ -124,6 +127,8 @@ namespace ConsoleApp1
                             break;
                     }
 
+                    Con.WriteLine($"Line: {line} => \tConverted Line: {converted_line} => \tNumbers In String: {Numbers_In_String}"); // Debugging output
+
                     // Add the two-digit number to the total sum
                     Total_Sum += int.Parse(Numbers_In_String);
                 }
@@ -140,18 +145,14 @@ namespace ConsoleApp1
         /*
         ===============================================================================================
         PURPOSE:
-        Replace number words in the input string with their corresponding digits. This method is useful
-        for converting textual representations of numbers into numeric form.
+        Extract digits from the input string, converting number words to digits while supporting
+        overlapping words (for example: "twone" => "21").
         -----------------------------------------------------------------------------------------------
         PARAMETERS:
-        - input: The input string containing number words to be replaced with digits.
+        - input: The input string containing number words and/or numeric digits.
         -----------------------------------------------------------------------------------------------
         OUTPUT:
-        - A string with number words replaced by their corresponding digits.
-        -----------------------------------------------------------------------------------------------
-        NOTES:
-        - The method processes the input string in order, ensuring that longer words are matched before
-          shorter ones to avoid partial replacements.
+        - A string that contains only the digits discovered in the input.
         ===============================================================================================
         */
         {
@@ -163,30 +164,24 @@ namespace ConsoleApp1
             //=============
             // Body
             //=============
-            for (int i = 0; i < input.Length;)
+            for (int i = 0; i < input.Length; i++)
             {
-                // Start with the assumption that no match has been found
-                bool matched = false;
-
-                // Check each number word at the current index in the input string
-                foreach (var (word, digit) in NumberWords)
+                // If the current character is a digit, append it to the results and continue to the next character
+                if (char.IsDigit(input[i]))
                 {
-                    // Check if the word can fit in the remaining part of the input string
+                    Results.Append(input[i]);
+                    continue;
+                }
+
+                // Check for number words in the input string
+                foreach (var (word, digit) in Number_Words)
+                {
                     if (i + word.Length <= input.Length &&
                         input.AsSpan(i, word.Length).Equals(word, StringComparison.Ordinal))
                     {
                         Results.Append(digit);
-                        i += word.Length;   // increment the index by the length of the matched word
-                        matched = true;
                         break;
                     }
-                }
-
-                // If no match was found, append the current character and move to the next one
-                if (!matched)
-                {
-                    Results.Append(input[i]);
-                    i++;
                 }
             }
 

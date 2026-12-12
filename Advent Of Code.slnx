@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/2023/">
+    <File Path="2023/Day 1 Input.txt" />
     <File Path="2023/Day 1.1 Input Test.txt" />
-    <File Path="2023/Day 1.1 Input.txt" />
     <File Path="2023/Day 1.md" />
   </Folder>
   <Folder Name="/2023/C#/">

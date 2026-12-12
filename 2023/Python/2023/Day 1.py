@@ -8,8 +8,9 @@
 #   duration of the program.
 #=============
 from enum import Enum
-import glob
+from numbers import Number
 from pathlib import Path
+import re  # Regular Expressions
 from xml.dom.minidom import CharacterData
 
 #=============
@@ -27,11 +28,33 @@ class Process_State(Enum):
 	ERROR = 1
 
 #=============
+# Dictionaries
+#=============
+Number_Words = {
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9"
+}
+
+#=============
 # Variables - Global
 #=============
 Current_State = Process_State.GOOD
 #Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input Test.txt" # 142
-Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.1 Input.txt" # 55123
+#Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1.2 Input Test.txt" # 281
+Input_File = r"C:\Code\Training\Advent_Of_Code\2023\Day 1 Input.txt" # 55123/55255
+
+# Create a regular expression from the dictionary keys
+# Reference: https://www.w3schools.com/python/python_regex.asp
+Number_Words_Pattern = re.compile("|".join(Number_Words.keys()))
+
 Process_Error_Message = ""
 Results = 0
 
@@ -67,7 +90,8 @@ def _Process_Input_File():
 		# Check if the line is not empty
 		if line.strip():
 			# Obtain the numbers from the string
-			Numbers_In_String = ''.join(Character for Character in line if Character.isdecimal())
+			Numbers_In_String = _Replace_Number_Words(line)
+			Numbers_In_String = ''.join(Character for Character in Numbers_In_String if Character.isdecimal())
 
 			# Calculate the two-digit number based on the length of the extracted numbers
 			# If the length is 0, set it to "00"
@@ -122,9 +146,28 @@ def _Setup_Environment():
 		Process_Error_Message = f"Input file is empty: {Input_File}"
 		Current_State = Process_State.ERROR
 
-#=============
-# Functions - External
-#=============
+def _Replace_Number_Words(Input_String):
+	'''
+	Replace the spelling of numbers with their corresponding digits in the input string
+
+	Parameters:
+	  Input_String (str): The input string to process
+
+	Returns:
+	  str: The processed string with number words replaced by digits
+
+	Notes:
+	  - The underscore at the beginning of the function name indicates that this function is intended
+	    for internal use only and should not be called directly from outside the module.
+	'''
+
+	# Number_Words_Pattern.sub() searches for matches and replaces them
+	# match.group() returns the actual word that was matched
+	# The lambda function looks up the corresponding digit in your dictionary.
+	return Number_Words_Pattern.sub(
+        lambda match: Number_Words[match.group()],
+        Input_String
+    )
 
 #=============
 # Body
